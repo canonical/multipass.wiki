@@ -2,6 +2,25 @@ Before launching a release, we should try to perform at least these tests.
 
 ## In all platforms
 
+### Primary instance
+
+Before installing, check the primary instance is created and `Home` mounted.
+```console
+$ multipass start
+$ multipass exec primary ls Home
+Documents ...
+```
+Repeat after upgrading:
+```console
+$ multipass start
+$ multipass exec primary ls Home
+Documents ...
+$ multipass delete -p primary
+$ multipass start
+$ multipass exec primary ls Home
+Documents ...
+```
+
 ### Cross-version VM handling
 
 Before installing the new snap, create three virtual machines.
