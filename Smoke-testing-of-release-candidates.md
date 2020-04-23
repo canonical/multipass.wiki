@@ -4,7 +4,7 @@ Before launching a release, we should try to perform at least these tests.
 
 ### Cross-version VM handling
 
-Before installing the new snap, create three virtual machines.
+Before installing the new version, create three virtual machines.
 
 ```
 multipass launch -n vm1 xenial
@@ -88,7 +88,7 @@ Check that the GUI commands work.
 
 ### Upgrading multipass in Linux
 
-To update multipass, refresh the snap
+To upgrade multipass, refresh the snap
 ```
 sudo snap refresh multipass --channel candidate --classic
 ```
