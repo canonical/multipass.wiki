@@ -44,8 +44,7 @@ multipass start vm1
 multipass start vm2
 ```
 
-Check that the mounts are still there, either with info and in the shell.
-`multipass info vm1` should show something like
+Check that the mounts are still there. First, `multipass info vm1` should show something like
 ```
 Name:           vm1
 State:          Running
@@ -66,7 +65,7 @@ As a second mount check, one can go into the shell and look for the mounts from 
 ```
 :/home/user/local-folder on /home/ubuntu/test-dir type fuse.sshfs (rw,nosuid,nodev,relatime,user_id=0,group_id=0,allow_other)
 ```
-(repeat this check for `vm2` and `vm3`).
+For the mount to work in `vm2` and `vm3`, both machines should be restarted (in `vm1` the mount works because it was started using the new version). So run `multipass restart vm2 vm3` and repeat the last check.
 
 Unmount one file system with `multipass umount vm1:test-dir` and check, using the commands above, that it was indeed unmounted from the VM.
 
