@@ -2,25 +2,6 @@ Before launching a release, we should try to perform at least these tests.
 
 ## In all platforms
 
-### Primary instance
-
-Before installing, check the primary instance is created and `Home` mounted.
-```console
-$ multipass start
-$ multipass exec primary ls Home
-Documents ...
-```
-Repeat after upgrading:
-```console
-$ multipass start
-$ multipass exec primary ls Home
-Documents ...
-$ multipass delete -p primary
-$ multipass start
-$ multipass exec primary ls Home
-Documents ...
-```
-
 ### Cross-version VM handling
 
 Before installing the new snap, create three virtual machines.
@@ -46,12 +27,7 @@ multipass stop vm1
 multipass suspend vm2
 ```
 
-Then, refresh the snap.
-```
-sudo snap refresh multipass --channel candidate --classic
-```
-(don’t use `--classic` if the candidate is a strict snap).
-`multipass version` should answer the new installed version.
+Then, update multipass to the release candidate version, using the instructions for your architecture (see below [Linux](#upgrading-multipass-in-linux), Mac, Win).
 
 See if the three VM's are in the state left by the old version of multipass.
 `multipass list` should show something like
@@ -104,9 +80,20 @@ for vm1. Purge the machine with `multipass purge vm1` and `multipass list` shoul
 ### New version tests
 Launch a new machine with `multipass launch -n vm4 xenial`, and issue some commands on it and on the remaining machines. Then stop, delete and purge `vm4` as done with `vm1` above.
 
-## Linux-specific tests
+### GUI test
 
 Check that the GUI commands work.
+
+## Linux-specific tests
+
+### Upgrading multipass in Linux
+
+To update multipass, refresh the snap
+```
+sudo snap refresh multipass --channel candidate --classic
+```
+(don’t use `--classic` if the candidate is a strict snap).
+`multipass version` should answer the new installed version.
 
 ## Mac-specific tests
 
