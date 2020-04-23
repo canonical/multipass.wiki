@@ -76,9 +76,11 @@ As a second mount check, one can go into the shell and look for the mounts from 
 Unmount one file system with `multipass umount vm1:test-dir` and check, using the commands above, that it was indeed unmounted from the VM.
 
 Stop and delete some machine with `multipass stop vm1` and `multipass delete vm1`.
-`multipass list` should show now something like
-```vm1                     Deleted           --               Not Available```
-for the vm1. Purge the machine with `multipass purge vm1` and `multipass list` should not give information for vm1 because it was removed.
+`multipass list` should show now a line like
+```
+vm1                     Deleted           --               Not Available
+```
+for vm1. Purge the machine with `multipass purge vm1` and `multipass list` should not give information for vm1 anymore, because it was removed.
 
 ### New version tests
 Launch a new machine with `multipass launch -n vm4 xenial`, and issue some commands on it and on the remaining machines. Then stop, delete and purge `vm4` as done with `vm1` above.
