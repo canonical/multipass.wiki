@@ -4,7 +4,7 @@ Before launching a release, we should try to perform at least these tests.
 
 ### Cross-version VM handling
 
-Before installing the new version, create three virtual machines.
+Before installing the new version, create three virtual machines to test if the VM contents are preserved across versions.
 
 ```
 multipass launch -n vm1 xenial
@@ -77,11 +77,24 @@ vm1                     Deleted           --               Not Available
 for vm1. Purge the machine with `multipass purge vm1` and `multipass list` should not give information for vm1 anymore, because it was removed.
 
 ### New version tests
-Launch a new machine with `multipass launch -n vm4 xenial`, and issue some commands on it and on the remaining machines. Then stop, delete and purge `vm4` as done with `vm1` above.
+Now, we need to check that basic commands work in the new version.
+
+`multipass find` should show a list of images to launch.
+
+Launch a new machine with `multipass launch -n vm4 xenial`, and issue some commands on it and on the remaining machines.
+
+```
+multipass mount local-folder vm4:test-dir
+multipas exec vm4 -- ls test-dir
+```
+
+Check that `multipass info vm4` should show the correct mount as it did above. `multipass shell vm4` should give access to the shell, letting us to test some commands on the VM.
+
+Then stop, delete and purge `vm4` as done with `vm1` above.
 
 ### GUI test
 
-Check that the GUI commands work.
+Check that the GUI menu options work.
 
 ## Linux-specific tests
 
@@ -96,4 +109,8 @@ sudo snap refresh multipass --channel candidate --classic
 
 ## Mac-specific tests
 
+TODO
+
 ## Windows-specific tests
+
+TODO
