@@ -114,3 +114,7 @@ TODO
 ## Windows-specific tests
 
 TODO
+
+## TODO
+* networking tests?
+* hypervisor tests?
